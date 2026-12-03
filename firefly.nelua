@@ -367,6 +367,10 @@ local function _clear_screen(c: int32): void
   <cimport, cattribute 'import_module("graphics"), import_name("clear_screen")'> end
 local function _set_color(c: int32, r: int32, g: int32, b: int32): void
   <cimport, cattribute 'import_module("graphics"), import_name("set_color")'> end
+local function _replace_color(c1: int32, c2: int32): void
+  <cimport, cattribute 'import_module("graphics"), import_name("replace_color")'> end
+local function _swap_colors(c1: int32, c2: int32): void
+  <cimport, cattribute 'import_module("graphics"), import_name("swap_colors")'> end
 local function _flip_x(): void
   <cimport, cattribute 'import_module("graphics"), import_name("flip_x")'> end
 local function _flip_y(): void
@@ -490,6 +494,14 @@ end
 
 function ff.set_color(c: ff.Color, rgb: ff.RGB): void
   _set_color(c, rgb.r, rgb.g, rgb.b)
+end
+
+function ff.replace_color(c1: ff.Color, c2: ff.Color): void
+  _replace_color(c1, c2)
+end
+
+function ff.swap_colors(c1: ff.Color, c2: ff.Color): void
+  _swap_colors(c1, c2)
 end
 
 function ff.flip_x(): void

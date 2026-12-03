@@ -35,6 +35,9 @@ ff.clear_screen(ff.Color.Blue)
 ff.flip_x()
 ff.flip_y()
 
+ff.replace_color(ff.Color.Red, ff.Color.Green)
+ff.swap_colors(ff.Color.Red, ff.Color.Green)
+
 ff.draw_point({x=10, y=20}, ff.Color.Black)
 
 ff.draw_line(
